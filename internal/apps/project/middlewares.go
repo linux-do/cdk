@@ -96,11 +96,7 @@ func ReceiveProjectMiddleware() gin.HandlerFunc {
 		// init
 		ctx := c.Request.Context()
 		// load user
-		user := &oauth.User{}
-		if err := user.Exact(db.DB(ctx), oauth.GetUserIDFromContext(c)); err != nil {
-			c.AbortWithStatusJSON(http.StatusNotFound, ProjectResponse{ErrorMsg: err.Error()})
-			return
-		}
+		user, _ := oauth.GetUserFromContext(c)
 		now := time.Now()
 		// load project
 		projectID := c.Param("id")

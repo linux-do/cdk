@@ -697,7 +697,7 @@ func ListMyProjects(c *gin.Context) {
 	userID := oauth.GetUserIDFromContext(c)
 
 	req := &ListProjectsRequest{}
-	if err := c.ShouldBindQuery(req); err != nil {
+	if err := c.ShouldBind(req); err != nil {
 		c.JSON(http.StatusBadRequest, ListProjectsResponse{ErrorMsg: err.Error()})
 		return
 	}

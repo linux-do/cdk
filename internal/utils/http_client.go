@@ -38,6 +38,7 @@ import (
 var httpClient = &http.Client{
 	Timeout: 10 * time.Second,
 	Transport: otelhttp.NewTransport(&http.Transport{
+		Proxy:               http.ProxyFromEnvironment,
 		MaxIdleConns:        100,
 		MaxIdleConnsPerHost: 20,
 		IdleConnTimeout:     60 * time.Second,

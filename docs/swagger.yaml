@@ -623,6 +623,17 @@ paths:
             $ref: '#/definitions/health.HealthResponse'
       tags:
       - health
+  /api/v1/mapp/user-info:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/oauth.UserInfoResponse'
+      tags:
+      - oauth
   /api/v1/oauth/callback:
     post:
       parameters:

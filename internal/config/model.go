@@ -32,6 +32,7 @@ type configModel struct {
 	App         appConfig         `mapstructure:"app"`
 	HCaptcha    hcaptchaConfig    `mapstructure:"hcaptcha"`
 	ProjectApp  projectAppConfig  `mapstructure:"projectApp"`
+	Mapp        mappConfig        `mapstructure:"mapp"`
 	OAuth2      OAuth2Config      `mapstructure:"oauth2"`
 	Database    databaseConfig    `mapstructure:"database"`
 	Redis       redisConfig       `mapstructure:"redis"`
@@ -80,6 +81,13 @@ type projectAppConfig struct {
 		IntervalSeconds int `mapstructure:"interval_seconds"`
 		MaxCount        int `mapstructure:"max_count"`
 	} `mapstructure:"create_project_rate_limit"`
+}
+
+type mappConfig struct {
+	Enabled      bool   `mapstructure:"enabled"`
+	Issuer       string `mapstructure:"issuer"`
+	PublicOrigin string `mapstructure:"public_origin"`
+	AppID        string `mapstructure:"app_id"`
 }
 
 // OAuth2Config OAuth2认证配置

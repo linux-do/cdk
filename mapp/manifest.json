@@ -1,0 +1,146 @@
+{
+  "format": 1,
+  "id": "01a2353a-8fe9-798d-b40d-f23e4b9c16cd",
+  "name": "LINUX DO CDK",
+  "version": "0.0.1",
+  "entry": "index.html",
+  "script": "app.js",
+  "style": "app.css",
+  "permissions": [
+    "theme.read",
+    "user.read",
+    "user.lookup",
+    "network.request",
+    "launch.read",
+    "clipboard.write",
+    "storage.read",
+    "storage.write",
+    "links.open",
+    "sharing.share"
+  ],
+  "endpoints": {
+    "userInfo": {
+      "url": "https://cdk.linux.do/api/v1/mapp/user-info",
+      "method": "GET",
+      "query": [
+        "username"
+      ],
+      "auth": "platform"
+    },
+    "dashboard": {
+      "url": "https://cdk.linux.do/api/v1/mapp/dashboard/stats/all",
+      "method": "GET",
+      "query": [
+        "days"
+      ],
+      "auth": "platform"
+    },
+    "tags": {
+      "url": "https://cdk.linux.do/api/v1/mapp/tags",
+      "method": "GET",
+      "auth": "platform"
+    },
+    "myProjects": {
+      "url": "https://cdk.linux.do/api/v1/mapp/projects/mine",
+      "method": "POST",
+      "auth": "platform"
+    },
+    "createProject": {
+      "url": "https://cdk.linux.do/api/v1/mapp/projects",
+      "method": "POST",
+      "auth": "platform"
+    },
+    "received": {
+      "url": "https://cdk.linux.do/api/v1/mapp/projects/received",
+      "method": "GET",
+      "query": [
+        "current",
+        "size",
+        "search"
+      ],
+      "auth": "platform"
+    },
+    "receivedChart": {
+      "url": "https://cdk.linux.do/api/v1/mapp/projects/received/chart",
+      "method": "GET",
+      "query": [
+        "day"
+      ],
+      "auth": "platform"
+    },
+    "project": {
+      "url": "https://cdk.linux.do/api/v1/mapp/project",
+      "method": "GET",
+      "query": [
+        "project_id"
+      ],
+      "auth": "platform"
+    },
+    "updateProject": {
+      "url": "https://cdk.linux.do/api/v1/mapp/project",
+      "method": "PUT",
+      "query": [
+        "project_id"
+      ],
+      "auth": "platform"
+    },
+    "deleteProject": {
+      "url": "https://cdk.linux.do/api/v1/mapp/project",
+      "method": "DELETE",
+      "query": [
+        "project_id"
+      ],
+      "auth": "platform"
+    },
+    "receivers": {
+      "url": "https://cdk.linux.do/api/v1/mapp/project/receivers",
+      "method": "GET",
+      "query": [
+        "project_id",
+        "current",
+        "size",
+        "search"
+      ],
+      "auth": "platform"
+    },
+    "report": {
+      "url": "https://cdk.linux.do/api/v1/mapp/project/report",
+      "method": "POST",
+      "query": [
+        "project_id"
+      ],
+      "auth": "platform"
+    },
+    "pendingPayment": {
+      "url": "https://cdk.linux.do/api/v1/mapp/project/pending-payment",
+      "method": "GET",
+      "query": [
+        "project_id"
+      ],
+      "auth": "platform"
+    },
+    "paymentConfig": {
+      "url": "https://cdk.linux.do/api/v1/mapp/users/payment-config",
+      "method": "GET",
+      "auth": "platform"
+    },
+    "savePaymentConfig": {
+      "url": "https://cdk.linux.do/api/v1/mapp/users/payment-config",
+      "method": "PUT",
+      "auth": "platform"
+    },
+    "deletePaymentConfig": {
+      "url": "https://cdk.linux.do/api/v1/mapp/users/payment-config",
+      "method": "DELETE",
+      "auth": "platform"
+    }
+  },
+  "links": [
+    "https://linux.do",
+    "https://credit.linux.do",
+    "https://wiki.linux.do",
+    "https://github.com/linux-do/cdk",
+    "https://github.com/linux-do/cdk/issues/new/choose",
+    "https://t.me/linuxdocdk"
+  ]
+}

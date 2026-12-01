@@ -36,6 +36,13 @@ projectApp:
     - interval_seconds: 60
       max_count: 20
 
+# Mapp
+mapp:
+  enabled: false
+  issuer: "https://linux.do" # 签发平台 JWT 的社区地址
+  public_origin: "https://cdk.linux.do" # 与 Mapp 接口的公开 origin 一致
+  app_id: "" # 平台分配的正式应用 ID
+
 # OAuth2
 oauth2:
   client_id: "<OAUTH2_CLIENT_ID>"

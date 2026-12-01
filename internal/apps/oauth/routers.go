@@ -127,20 +127,16 @@ type UserInfoResponse struct {
 // @Produce json
 // @Success 200 {object} UserInfoResponse
 // @Router /api/v1/oauth/user-info [get]
+// @Router /api/v1/mapp/user-info [get]
 func UserInfo(c *gin.Context) {
-	// init
-	userID := GetUserIDFromContext(c)
-	// query db
-	var user User
-	tx := db.DB(c.Request.Context()).Where("id = ?", userID).First(&user)
-	if tx.Error != nil {
-		c.JSON(http.StatusInternalServerError, UserInfoResponse{ErrorMsg: tx.Error.Error()})
+	user, ok := GetUserFromContext(c)
+	if !ok {
+		c.JSON(http.StatusUnauthorized, UserInfoResponse{ErrorMsg: UnAuthorized})
 		return
 	}
 	c.JSON(
 		http.StatusOK,
 		UserInfoResponse{
-			ErrorMsg: "",
 			Data: BasicUserInfo{
 				ID:         user.ID,
 				Username:   user.Username,
