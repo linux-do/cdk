@@ -31,6 +31,7 @@ import (
 	"github.com/linux-do/cdk/internal/apps/oauth"
 	"github.com/linux-do/cdk/internal/config"
 	"github.com/linux-do/cdk/internal/db"
+	"github.com/linux-do/cdk/internal/hcaptcha"
 	"github.com/redis/go-redis/v9"
 	"net/http"
 	"time"
@@ -113,6 +114,9 @@ func ReceiveProjectMiddleware() gin.HandlerFunc {
 		if err := project.IsReceivable(ctx, now, user, c.ClientIP()); err != nil {
 			recordErrProjectReceive(c, now, user.ID, user.Username, project.ID, project.StartTime, project.EndTime, err.Error())
 			c.AbortWithStatusJSON(http.StatusForbidden, ProjectResponse{ErrorMsg: err.Error()})
+			return
+		}
+		if !hcaptcha.Verify(c, project.StartTime) {
 			return
 		}
 		// 将 project 注入 context 供 handler 复用,避免重复加载

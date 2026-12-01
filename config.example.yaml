@@ -15,6 +15,10 @@ app:
   api_prefix: "/api"
   user_whitelist: [] # 允许访问的 LINUX DO 用户名，必须完全一致（区分大小写）；未配置或为空时不限制，例如 ["alice", "bob"]
 
+# hCaptcha
+hcaptcha:
+  secret_key: "" # hCaptcha 后台签发的服务端密钥
+
 # projectApp
 projectApp:
   hidden_threshold: 5 # project hidden threshold

@@ -30,6 +30,7 @@ import "time"
 
 type configModel struct {
 	App         appConfig         `mapstructure:"app"`
+	HCaptcha    hcaptchaConfig    `mapstructure:"hcaptcha"`
 	ProjectApp  projectAppConfig  `mapstructure:"projectApp"`
 	OAuth2      OAuth2Config      `mapstructure:"oauth2"`
 	Database    databaseConfig    `mapstructure:"database"`
@@ -42,6 +43,10 @@ type configModel struct {
 	OpenAPIRisk openAPIRiskConfig `mapstructure:"openapi_risk"`
 	Otel        otelConfig        `mapstructure:"otel"`
 	Payment     PaymentConfig     `mapstructure:"payment"`
+}
+
+type hcaptchaConfig struct {
+	SecretKey string `mapstructure:"secret_key"`
 }
 
 // appConfig 应用基本配置
