@@ -725,26 +725,23 @@ export function ReceiveContent({data}: ReceiveContentProps) {
 
               <Separator className="bg-black/6 dark:bg-white/[0.06]" />
 
-              <div className="space-y-2.5">
-                <div className="text-[11px] font-medium text-muted-foreground">领取操作</div>
-                <ReceiveButton
-                  project={currentProject}
-                  user={user}
-                  currentTime={currentTime}
-                  isVerifying={isVerifying}
-                  isCheckingPendingPayment={isCheckingPendingPayment}
-                  isContinuingPayment={isContinuingPayment}
-                  pendingPayment={pendingPayment}
-                  onReceive={handleReceive}
-                  onContinuePayment={handleContinuePayment}
-                />
-              </div>
-
-              {hasReceived && receivedContent && (
-                <>
-                  <Separator className="bg-black/6 dark:bg-white/[0.06]" />
-                  <ReceivedContentPanel receivedContent={receivedContent} />
-                </>
+              {receivedContent ? (
+                <ReceivedContentPanel receivedContent={receivedContent} />
+              ) : (
+                <div className="space-y-2.5">
+                  <div className="text-[11px] font-medium text-muted-foreground">领取操作</div>
+                  <ReceiveButton
+                    project={currentProject}
+                    user={user}
+                    currentTime={currentTime}
+                    isVerifying={isVerifying}
+                    isCheckingPendingPayment={isCheckingPendingPayment}
+                    isContinuingPayment={isContinuingPayment}
+                    pendingPayment={pendingPayment}
+                    onReceive={handleReceive}
+                    onContinuePayment={handleContinuePayment}
+                  />
+                </div>
               )}
 
               <div className="flex justify-end pt-1">
