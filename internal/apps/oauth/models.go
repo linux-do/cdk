@@ -30,6 +30,8 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
+	"strings"
 	"time"
 
 	"github.com/hibiken/asynq"
@@ -86,6 +88,45 @@ func (u *User) SetScore(tx *gorm.DB, newScore int) error {
 
 func (u *User) RiskLevel() int8 {
 	return BaseUserScore - u.Score
+}
+
+// ForumUserProfile 只读取 /u/{username}.json 中目标账号的资料。
+type ForumUserProfile struct {
+	ID             uint64     `json:"id"`
+	Username       string     `json:"username"`
+	Name           string     `json:"name"`
+	TrustLevel     TrustLevel `json:"trust_level"`
+	AvatarTemplate string     `json:"avatar_template"`
+	AvatarUrl      string     `json:"-"`
+}
+
+// GetForumProfile 根据用户名读取论坛资料。
+func (u *User) GetForumProfile(ctx context.Context, origin string) (*ForumUserProfile, error) {
+	endpoint := origin + "/u/" + url.PathEscape(u.Username) + ".json"
+	resp, err := utils.Request(ctx, http.MethodGet, endpoint, nil, nil, nil)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK || resp.Request.URL.String() != endpoint {
+		return nil, errors.New("论坛用户资料响应异常")
+	}
+	var response struct {
+		User ForumUserProfile `json:"user"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&response); err != nil {
+		return nil, err
+	}
+
+	profile := &response.User
+	if profile.AvatarTemplate != "" {
+		avatar, err := resp.Request.URL.Parse(strings.ReplaceAll(profile.AvatarTemplate, "{size}", "288"))
+		if err == nil && (avatar.Scheme == "https" || avatar.Scheme == "http") {
+			profile.AvatarUrl = avatar.String()
+		}
+	}
+	return profile, nil
 }
 
 func (u *User) GetUserBadges(ctx context.Context) (*UserBadgeResponse, error) {

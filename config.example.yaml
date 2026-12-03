@@ -15,6 +15,10 @@ app:
   api_prefix: "/api"
   user_whitelist: [] # 允许访问的 LINUX DO 用户名，必须完全一致（区分大小写）；未配置或为空时不限制，例如 ["alice", "bob"]
 
+# hCaptcha
+hcaptcha:
+  secret_key: "" # hCaptcha 后台签发的服务端密钥
+
 # projectApp
 projectApp:
   hidden_threshold: 5 # project hidden threshold
@@ -31,6 +35,13 @@ projectApp:
       max_count: 10
     - interval_seconds: 60
       max_count: 20
+
+# Mapp
+mapp:
+  enabled: false
+  issuer: "https://linux.do" # 签发平台 JWT 的社区地址
+  public_origin: "https://cdk.linux.do" # 与 Mapp 接口的公开 origin 一致
+  app_id: "" # 平台分配的正式应用 ID
 
 # OAuth2
 oauth2:

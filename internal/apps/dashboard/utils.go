@@ -36,7 +36,7 @@ var dashboardCacheDays = []int{7, 15, 30}
 
 // dashboardCacheKey 构造仪表板数据的 Redis 缓存键
 func dashboardCacheKey(days int) string {
-	return fmt.Sprintf("dashboard:data:%d", days)
+	return fmt.Sprintf("dashboard:data:v2:%d", days)
 }
 
 // StatsCacheReady 判断仪表板统计缓存是否已预热（以首个预缓存天数作为哨兵）
@@ -50,7 +50,7 @@ func StatsCacheReady(ctx context.Context) (bool, error) {
 
 // queryDashboardData 调用存储过程查询仪表板数据（较重，仅供定时任务预缓存使用）
 func queryDashboardData(ctx context.Context, days int) (map[string]interface{}, error) {
-	query := "CALL get_dashboard_data(?,10)"
+	query := "CALL get_dashboard_data_v2(?,10)"
 
 	var rawResult map[string]interface{}
 	if err := db.DB(ctx).Raw(query, days).Scan(&rawResult).Error; err != nil {

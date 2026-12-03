@@ -1,7 +1,7 @@
 -- 创建获取仪表盘数据的存储过程
 DELIMITER $$
 
-CREATE PROCEDURE IF NOT EXISTS `get_dashboard_data`(IN days INT,IN p_limit_count INT)
+CREATE PROCEDURE IF NOT EXISTS `get_dashboard_data_v2`(IN days INT,IN p_limit_count INT)
 BEGIN
     SELECT
         (
@@ -81,10 +81,10 @@ BEGIN
         ) AS hotProjects,
         (
             SELECT JSON_ARRAYAGG(
-                           JSON_OBJECT('avatar', avatar_url, 'nickname', nickname, 'username', username, 'projectCount', project_count)
+                           JSON_OBJECT('id', id, 'avatar', avatar_url, 'nickname', nickname, 'username', username, 'projectCount', project_count)
                    )
             FROM (
-                     SELECT u.avatar_url, u.nickname, u.username, COUNT(p.id) AS project_count
+                     SELECT u.id, u.avatar_url, u.nickname, u.username, COUNT(p.id) AS project_count
                      FROM projects p
                               JOIN users u ON u.id = p.creator_id and p.status = 0
                      GROUP BY u.id, u.avatar_url, u.username
@@ -94,10 +94,10 @@ BEGIN
         ) AS activeCreators,
         (
             SELECT JSON_ARRAYAGG(
-                           JSON_OBJECT('avatar', avatar_url, 'nickname', nickname, 'username', username, 'receiveCount', receive_count)
+                           JSON_OBJECT('id', id, 'avatar', avatar_url, 'nickname', nickname, 'username', username, 'receiveCount', receive_count)
                    )
             FROM (
-                     SELECT u.avatar_url, u.nickname, u.username, COUNT(pi.id) AS receive_count
+                     SELECT u.id, u.avatar_url, u.nickname, u.username, COUNT(pi.id) AS receive_count
                      FROM project_items pi
                               JOIN users u ON u.id = pi.receiver_id
                      WHERE pi.receiver_id IS NOT NULL

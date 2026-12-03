@@ -23,6 +23,12 @@ frontend/.env
 !.env.example
 *.tsbuildinfo
 
+# mapp
+/mapp/**/node_modules/
+/mapp/**/dist/
+/mapp/**/.vite/
+/mapp/**/.env
+
 # os
 .DS_Store
 Thumbs.db

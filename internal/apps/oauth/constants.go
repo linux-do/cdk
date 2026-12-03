@@ -55,3 +55,18 @@ const (
 	MaxUserScore  = 100
 	MinUserScore  = -100
 )
+
+const (
+	mappUserIDKey        = "mapp_user_id"
+	mappJWTType          = "mini-app-access+jwt"
+	mappRequestScope     = "network.request"
+	mappJWKSPath         = "/mini-app-api/jwks"
+	mappReservedQueryKey = "mini_app_token"
+
+	mappJWTMaxSize     = 128 * 1024
+	mappJWTLeeway      = 5 * time.Second
+	mappJWTMaxLifetime = 15 * time.Minute
+
+	mappJWKSCacheTTL        = 15 * time.Minute
+	mappJWKSRefreshInterval = 30 * time.Second
+)

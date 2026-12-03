@@ -22,11 +22,14 @@
  * SOFTWARE.
  */
 
-package oauth
+package hcaptcha
 
 const (
-	UnAuthorized       = "未登录"
-	InvalidState       = "非法登录请求"
-	BannedAccount      = "账号已被封禁"
-	UserNotWhitelisted = "用户不在白名单中"
+	errTokenRequired        = "请完成人机验证"
+	errServiceUnavailable   = "人机验证服务暂时不可用，请稍后重试"
+	errTokenExpired         = "验证码已过期，请重新验证"
+	errTokenAlreadyUsed     = "验证码已使用，请重新验证"
+	errInvalidToken         = "验证码无效，请重新验证"
+	errInvalidChallengeTime = "验证码时间无效，请重新验证"
+	errChallengeBeforeStart = "验证码早于项目开始时间，请重新验证"
 )

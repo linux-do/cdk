@@ -28,6 +28,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"net/http"
 	"strconv"
 
 	"github.com/gin-contrib/sessions"
@@ -105,6 +106,36 @@ func Serve() {
 			apiV1Router.GET("/oauth/logout", oauth.Logout)
 			apiV1Router.POST("/oauth/callback", oauth.Callback)
 			apiV1Router.GET("/oauth/user-info", oauth.LoginRequired(), oauth.UserInfo)
+
+			if config.Config.Mapp.Enabled {
+				mappRouter := apiV1Router.Group("/mapp", oauth.VerifyMapp(), oauth.MappUserRequired())
+				mappRouter.GET("/user-info", oauth.UserInfo)
+				mappRouter.GET("/dashboard/stats/all", dashboard.GetAllStats)
+				mappRouter.GET("/tags", project.ListTags)
+				mappRouter.POST("/projects/mine", project.ListMyProjects)
+				mappRouter.POST("/projects", project.ProjectCreateRateLimitMiddleware(), project.CreateProject)
+				mappRouter.GET("/projects/received", project.ListReceiveHistory)
+				mappRouter.GET("/projects/received/chart", project.ListReceiveHistoryChart)
+				mappRouter.GET("/users/payment-config", payment.GetPaymentConfig)
+				mappRouter.PUT("/users/payment-config", payment.UpsertPaymentConfig)
+				mappRouter.DELETE("/users/payment-config", payment.DeletePaymentConfig)
+
+				// SDK 的端点路径固定，把动态查询参数交给原有的项目处理函数。
+				item := mappRouter.Group("/project", func(c *gin.Context) {
+					id := c.Query("project_id")
+					if id == "" {
+						c.AbortWithStatusJSON(http.StatusBadRequest, project.ProjectResponse{ErrorMsg: "缺少项目 ID"})
+						return
+					}
+					c.AddParam("id", id)
+				})
+				item.GET("", project.GetProject)
+				item.PUT("", project.ProjectCreatorPermMiddleware(), project.UpdateProject)
+				item.DELETE("", project.ProjectCreatorPermMiddleware(), project.DeleteProject)
+				item.GET("/receivers", project.ProjectCreatorPermMiddleware(), project.ListProjectReceivers)
+				item.POST("/report", project.ReportProject)
+				item.GET("/pending-payment", payment.GetPendingPayment)
+			}
 
 			// Project
 			projectRouter := apiV1Router.Group("/projects")
